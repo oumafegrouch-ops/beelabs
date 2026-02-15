@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BEELABS — Spatial Research Studio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+<style>
+:root{
+--bg:#0C0D10;
+--line:#1F2229;
+--accent:#E8752A;
+--text:#ECECEC;
+--muted:#8D92A0;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+font-family:'Inter',sans-serif;
+background:var(--bg);
+color:var(--text);
+overflow-x:hidden;
+}
+
+nav{
+position:fixed;
+top:0;
+width:100%;
+display:flex;
+justify-content:space-between;
+padding:20px 60px;
+border-bottom:1px solid var(--line);
+background:rgba(12,13,16,.95);
+backdrop-filter:blur(8px);
+z-index:1000;
+}
+
+nav a{
+color:var(--muted);
+text-decoration:none;
+margin-left:30px;
+font-size:13px;
+letter-spacing:2px;
+}
+
+nav a:hover{color:var(--accent);}
+
+section{
+padding:140px 80px;
+border-bottom:1px solid var(--line);
+position:relative;
+z-index:2;
+}
+
+h1,h2{
+font-family:'Space Grotesk',sans-serif;
+font-weight:500;
+}
+
+h1{font-size:56px;margin-bottom:30px;}
+h2{font-size:32px;margin-bottom:20px;}
+
+p{max-width:650px;color:var(--muted);}
+
+.hero{
+height:100vh;
+display:flex;
+align-items:center;
+}
+
+.hero-text{
+margin-left:45%;
+max-width:500px;
+}
+
+canvas{
+position:fixed;
+left:0;
+top:0;
+z-index:0;
+}
+
+footer{
+padding:60px 80px;
+font-size:12px;
+color:var(--muted);
+}
+
+.hex{fill:none;stroke:var(--accent);stroke-width:1;}
+.network .node{fill:var(--accent);}
+.network .line{stroke:var(--muted);stroke-width:1;}
+
+@media(max-width:900px){
+.hero-text{margin-left:0;}
+section{padding:120px 30px;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+<div>BEELABS</div>
+<div>
+<a href="#home">Home</a>
+<a href="#studio">Studio</a>
+<a href="#work">Work</a>
+<a href="#process">Process</a>
+<a href="#contact">Contact</a>
+</div>
+</nav>
+
+<audio id="beeSound" src="https://www.soundjay.com/nature/bee-buzz-01.mp3"></audio>
+
+<section id="home" class="hero">
+<div class="hero-text">
+<h1>Spatial Intelligence<br><span style="color:var(--accent)">for Architecture & Research</span></h1>
+<p>Research-driven spatial systems and digital twin environments.</p>
+</div>
+</section>
+
+<section id="studio">
+<h2>Studio</h2>
+<p>BEELABS is a spatial research studio founded by <strong>Oumayma Fegrouch</strong>.
+The studio operates at the intersection of architecture, computational modeling and spatial intelligence.</p>
+
+<h2 style="margin-top:80px;">Philosophy</h2>
+<p>Structured like a honeycomb — modular, interconnected and analytical.</p>
+
+<svg width="400" viewBox="0 0 400 250">
+<polygon class="hex" points="100,50 150,75 150,125 100,150 50,125 50,75"/>
+<polygon class="hex" points="200,50 250,75 250,125 200,150 150,125 150,75"/>
+<polygon class="hex" points="150,125 200,150 200,200 150,225 100,200 100,150"/>
+</svg>
+
+<h2 style="margin-top:80px;">Digital Twin Systems</h2>
+<p>Dynamic modeling of spatial relationships and architectural data.</p>
+
+<svg class="network" width="500" viewBox="0 0 500 300">
+<line class="line" x1="100" y1="150" x2="250" y2="80"/>
+<line class="line" x1="250" y1="80" x2="400" y2="150"/>
+<line class="line" x1="100" y1="150" x2="250" y2="220"/>
+<line class="line" x1="250" y1="220" x2="400" y2="150"/>
+<circle class="node" cx="100" cy="150" r="6"/>
+<circle class="node" cx="250" cy="80" r="6"/>
+<circle class="node" cx="400" cy="150" r="6"/>
+<circle class="node" cx="250" cy="220" r="6"/>
+</svg>
+</section>
+
+<section id="work">
+<h2>Work</h2>
+<p>No projects published yet.</p>
+</section>
+
+<section id="process">
+<h2>Process</h2>
+<p>
+01 — Investigation<br>
+02 — Modeling<br>
+03 — Simulation<br>
+04 — Visualization<br>
+05 — Publication
+</p>
+</section>
+
+<section id="contact">
+<h2>Contact</h2>
+<p><strong>Oumayma Fegrouch</strong><br>
+Enschede, Netherlands<br>
+<a href="mailto:ouma.fegrouch@gmail.com" style="color:var(--accent)">Email</a><br>
+<a href="https://calendly.com/ouma-fegrouch/30min" target="_blank" style="color:var(--accent)">Book a Call</a>
+</p>
+</section>
+
+<footer>
+© 2026 BEELABS — Spatial Research Studio
+</footer>
+
+<script>
+// Play bee sound only after first click (browser security)
+document.addEventListener("click", function(){
+let audio=document.getElementById("beeSound");
+audio.play().catch(()=>{});
+},{once:true});
+
+// THREE JS
+const scene=new THREE.Scene();
+const camera=new THREE.PerspectiveCamera(60,window.innerWidth/window.innerHeight,0.1,1000);
+const renderer=new THREE.WebGLRenderer({alpha:true,antialias:true});
+renderer.setSize(window.innerWidth,window.innerHeight);
+document.body.appendChild(renderer.domElement);
+
+const geometry=new THREE.CylinderGeometry(2,2,0.5,6);
+const material=new THREE.MeshBasicMaterial({wireframe:true,color:0xE8752A});
+const hex=new THREE.Mesh(geometry,material);
+scene.add(hex);
+
+camera.position.z=6;
+
+function animate(){
+requestAnimationFrame(animate);
+hex.rotation.x+=0.005;
+hex.rotation.y+=0.01;
+renderer.render(scene,camera);
+}
+animate();
+
+window.addEventListener("resize",()=>{
+camera.aspect=window.innerWidth/window.innerHeight;
+camera.updateProjectionMatrix();
+renderer.setSize(window.innerWidth,window.innerHeight);
+});
+</script>
+
+</body>
+</html>
